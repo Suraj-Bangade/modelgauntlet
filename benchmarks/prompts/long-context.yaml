@@ -1,0 +1,43 @@
+tests:
+  - id: long-context-start
+    category: long_context
+    difficulty: 4
+    points: 20
+    prompt: "Return only the value associated with authorization-code."
+    synthetic_context:
+      records: 1200
+      seed: 100
+      needle_position: start
+      needle_key: authorization-code
+      needle_value: KESTREL-1947
+    assertions:
+      - type: exact
+        value: KESTREL-1947
+  - id: long-context-middle
+    category: long_context
+    difficulty: 5
+    points: 25
+    prompt: "Return only the value associated with deployment-token."
+    synthetic_context:
+      records: 1200
+      seed: 200
+      needle_position: middle
+      needle_key: deployment-token
+      needle_value: ORBIT-6382
+    assertions:
+      - type: exact
+        value: ORBIT-6382
+  - id: long-context-end
+    category: long_context
+    difficulty: 5
+    points: 25
+    prompt: "Return only the value associated with recovery-key."
+    synthetic_context:
+      records: 1200
+      seed: 300
+      needle_position: end
+      needle_key: recovery-key
+      needle_value: QUARTZ-7205
+    assertions:
+      - type: exact
+        value: QUARTZ-7205

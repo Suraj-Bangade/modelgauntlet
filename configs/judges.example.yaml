@@ -1,0 +1,9 @@
+judges:
+  - id: local-judge
+    model_ref: local-openai-compatible
+    rubric:
+      - correctness
+      - instruction_following
+      - clarity
+    blind: true
+    randomize_order: true

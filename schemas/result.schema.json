@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ModelGauntlet normalized result",
+  "type": "object",
+  "required": ["identity", "request", "usage", "timing", "outcome", "grading", "deployment"],
+  "properties": {
+    "identity": {
+      "type": "object",
+      "required": ["run_id", "test_id", "model_id", "repetition"],
+      "properties": {
+        "run_id": {"type": "string"},
+        "test_id": {"type": "string"},
+        "model_id": {"type": "string"},
+        "repetition": {"type": "integer"},
+        "attempt": {"type": "integer", "minimum": 1},
+        "subject_id": {"type": ["string", "null"]}
+      }
+    },
+    "usage": {
+      "type": "object",
+      "description": "Unavailable measurements are null; zero means measured zero.",
+      "properties": {
+        "client_requests": {"type": ["integer", "null"]},
+        "provider_requests": {"type": ["integer", "null"]},
+        "model_calls": {"type": ["integer", "null"]},
+        "tool_calls": {"type": ["integer", "null"]},
+        "retries": {"type": ["integer", "null"]},
+        "input_tokens": {"type": ["integer", "null"]},
+        "output_tokens": {"type": ["integer", "null"]},
+        "reasoning_tokens": {"type": ["integer", "null"]},
+        "cached_input_tokens": {"type": ["integer", "null"]},
+        "estimated_cost_usd": {"type": ["number", "null"]}
+      }
+    },
+    "request": {
+      "type": "object",
+      "required": ["protocol", "parameters", "prompt_hash", "started_at"],
+      "properties": {
+        "protocol": {"type": "string"},
+        "parameters": {"type": "object"},
+        "prompt_hash": {"type": "string"},
+        "started_at": {"type": "string", "format": "date-time"},
+        "finished_at": {"type": ["string", "null"], "format": "date-time"},
+        "comparison_mode": {"enum": ["strict", "native"]}
+      }
+    },
+    "timing": {"type": "object"},
+    "serving": {
+      "type": "object",
+      "properties": {
+        "requests_per_second": {"type": ["number", "null"]},
+        "output_tokens_per_second": {"type": ["number", "null"]},
+        "concurrency": {"type": ["number", "null"]}
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["success", "failure", "ungraded", "skipped"]}
+      }
+    },
+    "grading": {
+      "type": "object",
+      "properties": {
+        "objective_score": {"type": ["number", "null"]},
+        "judge_score": {"type": ["number", "null"]},
+        "judge_model": {"type": ["string", "null"]},
+        "judge_tokens": {"type": ["integer", "null"]},
+        "category": {"type": ["string", "null"]},
+        "difficulty": {"type": ["integer", "null"]},
+        "available_points": {"type": ["number", "null"]},
+        "earned_points": {"type": ["number", "null"]},
+        "grading_method": {"enum": ["objective", "judge", "hybrid", "verifier", "ungraded"]},
+        "metric": {"type": ["string", "null"]},
+        "verifier": {"type": ["string", "null"]},
+        "assertion_results": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "deployment": {
+      "type": "object",
+      "properties": {
+        "engine": {"type": ["string", "null"]},
+        "engine_version": {"type": ["string", "null"]},
+        "hardware": {"type": ["string", "null"]},
+        "quantization": {"type": ["string", "null"]},
+        "gpu_count": {"type": ["integer", "null"]},
+        "tensor_parallel": {"type": ["integer", "null"]},
+        "max_context": {"type": ["integer", "null"]}
+      }
+    },
+    "benchmark": {
+      "type": "object",
+      "properties": {
+        "benchmark_id": {"type": ["string", "null"]},
+        "benchmark_release": {"type": ["string", "null"]},
+        "dataset_split": {"type": ["string", "null"]},
+        "item_id": {"type": ["string", "null"]},
+        "harness": {"type": ["string", "null"]},
+        "harness_version": {"type": ["string", "null"]},
+        "source_url": {"type": ["string", "null"]},
+        "official_settings": {"type": "boolean"},
+        "aggregation": {"enum": ["item_mean", "category_macro"]},
+        "aggregation_group": {"type": ["string", "null"]},
+        "benchmark_weight": {"type": "number", "exclusiveMinimum": 0},
+        "profile": {"enum": ["capability", "agent_system", "deployment", null]},
+        "adapter_name": {"type": ["string", "null"]},
+        "adapter_protocol_version": {"type": ["integer", "null"]}
+      }
+    }
+  }
+}

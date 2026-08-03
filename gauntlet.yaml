@@ -1,0 +1,5 @@
+project: ModelGauntlet
+models_file: configs/models.yaml
+results_dir: results
+reports_dir: reports
+benchmark_dir: benchmarks

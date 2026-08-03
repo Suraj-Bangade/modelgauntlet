@@ -1,0 +1,13 @@
+name: smoke
+
+tests:
+  - pack: instruction-following
+
+execution:
+  repetitions: 1
+  concurrency: 1
+  timeout_seconds: 60
+  random_seed: 42
+
+judging:
+  enabled: false

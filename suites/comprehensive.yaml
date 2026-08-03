@@ -1,0 +1,36 @@
+name: comprehensive
+version: "2"
+comparison_mode: strict
+
+tests:
+  - pack: reasoning-core
+  - pack: coding-core
+  - pack: writing-core
+  - pack: instruction-following
+  - pack: structured-output
+  - pack: long-context
+  - pack: tool-use
+
+execution:
+  repetitions: 3
+  concurrency: 4
+  timeout_seconds: 300
+  random_seed: 42
+  retries: 2
+  common_parameters:
+    temperature: 0
+    max_tokens: 2048
+
+judging:
+  enabled: true
+  judge: local-judge
+  pairwise: true
+  blind: true
+  repetitions: 3
+
+score_weights:
+  quality: 55
+  reliability: 15
+  efficiency: 10
+  serving_performance: 10
+  agent_effectiveness: 10

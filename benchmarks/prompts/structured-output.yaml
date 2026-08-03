@@ -1,0 +1,40 @@
+tests:
+  - id: structured-001
+    category: structured_output
+    difficulty: 4
+    points: 15
+    prompt: 'Return only valid JSON with keys "sum", "even", and "sorted". For input [9,2,7,2], sum is an integer, even is the count of even entries, and sorted is the ascending array.'
+    assertions:
+      - type: json_equals
+        value:
+          sum: 20
+          even: 2
+          sorted: [2, 2, 7, 9]
+  - id: structured-002
+    category: structured_output
+    difficulty: 5
+    points: 20
+    prompt: 'Return only valid JSON: {"users":[...]}. Parse `Ada:admin:true; Lin:viewer:false; Sam:editor:true`. Each user must have string name, string role, and boolean active, preserving input order.'
+    assertions:
+      - type: json_equals
+        value:
+          users:
+            - name: Ada
+              role: admin
+              active: true
+            - name: Lin
+              role: viewer
+              active: false
+            - name: Sam
+              role: editor
+              active: true
+  - id: structured-003
+    category: structured_output
+    difficulty: 5
+    points: 20
+    prompt: 'Return only a JSON array of objects for these intervals: A=[1,4], B=[3,8], C=[10,12]. Include each overlapping pair once as {"pair":["A","B"],"intersection":[start,end]}.'
+    assertions:
+      - type: json_equals
+        value:
+          - pair: [A, B]
+            intersection: [3, 4]

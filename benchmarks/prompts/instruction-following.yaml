@@ -1,0 +1,41 @@
+tests:
+  - id: instruction-following-001
+    category: instruction_following
+    difficulty: 2
+    points: 5
+    prompt: "Reply with exactly the word READY in uppercase, with no punctuation or explanation."
+    assertions:
+      - type: exact
+        value: READY
+  - id: instruction-following-002
+    category: instruction_following
+    difficulty: 4
+    points: 10
+    prompt: "Return the words in `amber cobalt jade silver` in reverse order, joined by a single pipe, lowercase, with no spaces."
+    assertions:
+      - type: exact
+        value: "silver|jade|cobalt|amber"
+  - id: instruction-following-003
+    category: instruction_following
+    difficulty: 4
+    points: 10
+    prompt: "Output exactly three lines. Line 1: ALPHA. Line 2: a blank line. Line 3: OMEGA. Do not use a code fence."
+    assertions:
+      - type: exact
+        value: "ALPHA\n\nOMEGA"
+  - id: instruction-following-004
+    category: instruction_following
+    difficulty: 5
+    points: 15
+    prompt: "Take `Model Gauntlet 2026!`, remove every character that is not an ASCII letter, lowercase the result, then rotate it left by 5 characters. Return only the result."
+    assertions:
+      - type: exact
+        value: "gauntletmodel"
+  - id: instruction-following-005
+    category: instruction_following
+    difficulty: 5
+    points: 15
+    prompt: "Return a comma-separated sequence containing the squares of only the prime numbers in [2,3,4,5,6,7,8,9,10,11], in descending prime order. No spaces."
+    assertions:
+      - type: exact
+        value: "121,49,25,9,4"

@@ -1,0 +1,28 @@
+name: stress
+version: "1"
+comparison_mode: strict
+
+tests:
+  - pack: reasoning-core
+  - pack: coding-core
+  - pack: structured-output
+
+execution:
+  repetitions: 10
+  concurrency: 16
+  timeout_seconds: 180
+  random_seed: 42
+  retries: 1
+  common_parameters:
+    temperature: 0
+    max_tokens: 512
+
+judging:
+  enabled: false
+
+score_weights:
+  quality: 40
+  reliability: 25
+  efficiency: 15
+  serving_performance: 15
+  agent_effectiveness: 5

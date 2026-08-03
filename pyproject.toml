@@ -1,0 +1,73 @@
+[project]
+name = "modelgauntlet"
+version = "0.1.0"
+description = "Run every model through the same gauntlet"
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["llm", "benchmark", "evaluation", "inference", "agents"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "duckdb>=1.1",
+  "httpx>=0.27",
+  "pydantic>=2.7",
+  "pyyaml>=6.0",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest-cov>=5.0",
+  "pytest>=8.0",
+  "ruff>=0.5",
+]
+litellm = ["litellm"]
+inspect = [
+  "inspect-ai",
+  "inspect-evals==0.16.0",
+  "instruction-following-eval @ git+https://github.com/josejg/instruction_following_eval@0c495b2",
+  "langdetect",
+  "mpmath",
+]
+harbor = ["harbor==0.20.0; python_version >= '3.12'"]
+guidellm = ["guidellm==0.4.0"]
+evalscope = ["evalscope"]
+deepeval = ["deepeval"]
+
+[project.scripts]
+modelgauntlet = "modelgauntlet.cli.app:app"
+mg = "modelgauntlet.cli.app:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/modelgauntlet"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"benchmarks" = "modelgauntlet/resources/benchmarks"
+"configs" = "modelgauntlet/resources/configs"
+"schemas" = "modelgauntlet/resources/schemas"
+"suites" = "modelgauntlet/resources/suites"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["live: opt-in tests that call billable external benchmark harnesses"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+lint.ignore = ["B008"]

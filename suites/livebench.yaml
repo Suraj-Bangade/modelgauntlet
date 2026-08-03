@@ -1,0 +1,23 @@
+name: livebench
+version: "1"
+purpose: benchmark
+engine: benchmark
+comparison_mode: strict
+benchmarks:
+  - id: livebench
+    adapter: inspect
+    release: "2026-06-25"
+    preset: full
+    parameters:
+      livebench_release_date: "2026-06-25"
+execution:
+  repetitions: 1
+  concurrency: 8
+  timeout_seconds: 14400
+  retries: 0
+score_weights:
+  quality: 100
+  reliability: 0
+  efficiency: 0
+  serving_performance: 0
+  agent_effectiveness: 0

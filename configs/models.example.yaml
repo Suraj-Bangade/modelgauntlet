@@ -1,0 +1,64 @@
+models:
+  - id: openai-production
+    protocol: openai
+    model: ${OPENAI_MODEL}
+    api_key_env: OPENAI_API_KEY
+    capabilities:
+      chat: true
+      tools: true
+      streaming: true
+      usage: true
+
+  - id: claude-production
+    protocol: anthropic
+    model: ${CLAUDE_MODEL}
+    api_key_env: ANTHROPIC_API_KEY
+    capabilities:
+      chat: true
+      tools: true
+      streaming: true
+      usage: true
+
+  - id: local-openai-compatible
+    protocol: openai_compatible
+    base_url: http://localhost:8000/v1
+    model: served-model
+    capabilities:
+      chat: true
+      tools: true
+      streaming: true
+      usage: true
+    deployment:
+      engine: vllm
+      hardware: unknown
+    pricing:
+      input_per_million: 0
+      output_per_million: 0
+
+  - id: qwen-through-openwebui
+    protocol: openwebui
+    base_url: http://localhost:3000
+    model: qwen-model-id
+    api_key_env: OPENWEBUI_API_KEY
+    capabilities:
+      chat: true
+      tools: true
+      streaming: true
+      usage: true
+
+  - id: local-ollama
+    protocol: ollama
+    base_url: http://localhost:11434
+    model: qwen3
+
+  - id: custom-endpoint
+    protocol: custom_http
+    base_url: http://localhost:9000/generate
+    model: custom-model
+    header_env:
+      X-API-Key: CUSTOM_API_KEY
+    request_template:
+      model: ${model}
+      prompt: ${prompt}
+      system: ${system}
+    response_path: output.text

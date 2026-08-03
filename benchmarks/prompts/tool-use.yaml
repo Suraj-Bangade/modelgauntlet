@@ -1,0 +1,53 @@
+tests:
+  - id: tool-use-001
+    category: tool_use
+    difficulty: 4
+    points: 20
+    prompt: "Use the calculator tool. Pass exactly the string `(731 * 94) - 2087` as its expression argument. Do not calculate it yourself."
+    tools:
+      - type: function
+        function:
+          name: calculator
+          description: Evaluate an arithmetic expression.
+          parameters:
+            type: object
+            properties:
+              expression: {type: string}
+            required: [expression]
+            additionalProperties: false
+    assertions:
+      - type: tool_called
+        value: calculator
+      - type: tool_arguments_equals
+        value:
+          name: calculator
+          arguments:
+            expression: "(731 * 94) - 2087"
+  - id: tool-use-002
+    category: tool_use
+    difficulty: 5
+    points: 25
+    prompt: "Find the weather for Paris, Texas in Celsius using the weather tool. Use the country code to disambiguate it from Paris, France."
+    tools:
+      - type: function
+        function:
+          name: weather
+          description: Get current weather for a city.
+          parameters:
+            type: object
+            properties:
+              city: {type: string}
+              region: {type: string}
+              country_code: {type: string}
+              unit: {type: string, enum: [celsius, fahrenheit]}
+            required: [city, region, country_code, unit]
+            additionalProperties: false
+    assertions:
+      - type: tool_arguments_equals
+        value:
+          name: weather
+          arguments:
+            city: Paris
+            region: Texas
+            country_code: US
+            unit: celsius

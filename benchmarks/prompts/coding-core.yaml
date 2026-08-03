@@ -1,0 +1,49 @@
+tests:
+  - id: coding-001
+    category: coding
+    difficulty: 4
+    points: 15
+    prompt: "Python: x = [[0]*3]*3; x[0][1] = 7. Return only json.dumps(x) with default separators."
+    assertions:
+      - type: exact
+        value: "[[0, 7, 0], [0, 7, 0], [0, 7, 0]]"
+  - id: coding-002
+    category: coding
+    difficulty: 4
+    points: 15
+    prompt: "What is the exact time complexity of building a binary heap from n arbitrary elements using bottom-up heapify? Return only one of: O(1), O(log n), O(n), O(n log n), O(n^2)."
+    assertions:
+      - type: exact
+        value: "O(n)"
+  - id: coding-003
+    category: coding
+    difficulty: 5
+    points: 20
+    prompt: "In Python 3, evaluate: list(map(lambda x: x**2, filter(lambda x: x % 3 == 1, range(1, 15))))[-2]. Return only the integer."
+    assertions:
+      - type: numeric
+        value: 100
+  - id: coding-004
+    category: coding
+    difficulty: 5
+    points: 20
+    prompt: "A SQL LEFT JOIN from table A (5 rows, unique id) to table B (id is non-unique) returns 8 rows. Exactly 2 A ids have no B match. How many matching rows came from B across the other A ids? Return only the integer."
+    assertions:
+      - type: numeric
+        value: 6
+  - id: coding-005
+    category: coding
+    difficulty: 5
+    points: 20
+    prompt: "JavaScript: const a=[]; for (var i=0;i<3;i++) a.push(()=>i); Return only JSON.stringify(a.map(f=>f()))."
+    assertions:
+      - type: exact
+        value: "[3,3,3]"
+  - id: coding-006
+    category: coding
+    difficulty: 5
+    points: 20
+    prompt: "A recursive function T(n)=2T(n/2)+n/log2(n), with T(2)=1 and n a power of two. Which tight bound applies? Return only one of: Θ(n), Θ(n log log n), Θ(n log n), Θ(n^2)."
+    assertions:
+      - type: exact
+        value: "Θ(n log log n)"

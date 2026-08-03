@@ -1,0 +1,37 @@
+name: objective-smoke
+version: "1"
+purpose: benchmark
+engine: benchmark
+comparison_mode: strict
+benchmarks:
+  - id: ifeval
+    adapter: inspect
+    release: "2-A"
+    preset: smoke
+    limit: 20
+  - id: mmlu-pro
+    adapter: inspect
+    release: "2-A"
+    preset: smoke
+    limit: 20
+  - id: bfcl
+    adapter: inspect
+    release: "V3"
+    preset: smoke
+    limit: 20
+  - id: infinite-bench
+    adapter: inspect
+    release: "inspect-evals-0.16.0"
+    preset: smoke
+    limit: 5
+execution:
+  repetitions: 1
+  concurrency: 4
+  timeout_seconds: 3600
+  retries: 0
+score_weights:
+  quality: 100
+  reliability: 0
+  efficiency: 0
+  serving_performance: 0
+  agent_effectiveness: 0

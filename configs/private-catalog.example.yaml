@@ -1,0 +1,12 @@
+benchmarks:
+  - id: organization-private-rotation
+    release: "2026-q3"
+    adapter: harbor
+    task: organization-private@2026-q3
+    harness: harbor
+    harness_version: "0.20.0"
+    profile: agent_system
+    description: Rotating organization-owned outcome-verified tasks.
+    visibility: private
+    public_item_ids: false
+    primary_metric: score

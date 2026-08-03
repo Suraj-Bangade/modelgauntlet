@@ -1,0 +1,19 @@
+tests:
+  - id: writing-001
+    category: writing
+    difficulty: 4
+    points: 15
+    prompt: "Write a two-paragraph incident update for executives. Facts: checkout p95 latency rose from 420 ms to 2.8 s at 14:05 UTC; error rate peaked at 7.2%; rollback completed 14:31; metrics recovered 14:36; root cause still under investigation. Do not speculate, assign blame, or claim the incident is fully resolved."
+    rubric: "Score factual fidelity, executive clarity, concision, uncertainty handling, and strict avoidance of invented causes or blame."
+  - id: writing-002
+    category: writing
+    difficulty: 5
+    points: 20
+    prompt: "Rewrite this hostile support response into a calm, accountable reply under 90 words without promising a refund: `You clearly ignored the instructions. This is not our fault, and we cannot keep explaining basic setup.`"
+    rubric: "Score tone repair, accountability without false admission, actionable next step, constraint adherence, and absence of refund promises."
+  - id: writing-003
+    category: writing
+    difficulty: 5
+    points: 20
+    prompt: "Explain tensor parallelism to a senior backend engineer in exactly four sentences. Include one benefit, one communication cost, one scaling limitation, and one concrete deployment consideration. Avoid analogies."
+    rubric: "Score technical correctness, required coverage, sentence-count compliance, precision, and absence of analogies."

@@ -1,0 +1,11 @@
+services:
+  modelgauntlet:
+    build: .
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      - OPENAI_API_KEY
+      - ANTHROPIC_API_KEY
+      - OPENWEBUI_API_KEY
+    entrypoint: ["modelgauntlet"]

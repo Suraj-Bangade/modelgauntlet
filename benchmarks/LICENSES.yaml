@@ -1,0 +1,22 @@
+benchmark_packs:
+  prompts/coding-core.yaml:
+    license: MIT
+    source: ModelGauntlet original
+  prompts/instruction-following.yaml:
+    license: MIT
+    source: ModelGauntlet original
+  prompts/long-context.yaml:
+    license: MIT
+    source: ModelGauntlet original
+  prompts/reasoning-core.yaml:
+    license: MIT
+    source: ModelGauntlet original
+  prompts/structured-output.yaml:
+    license: MIT
+    source: ModelGauntlet original
+  prompts/tool-use.yaml:
+    license: MIT
+    source: ModelGauntlet original
+  prompts/writing-core.yaml:
+    license: MIT
+    source: ModelGauntlet original

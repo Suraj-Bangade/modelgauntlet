@@ -1,0 +1,90 @@
+benchmarks:
+  - id: ifeval
+    release: "2-A"
+    adapter: inspect
+    task: inspect_evals/ifeval
+    harness: inspect-evals
+    harness_version: "0.16.0"
+    source_url: https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/ifeval
+    license: see-source
+    profile: capability
+    primary_metric: __only__
+    description: Objective instruction-following evaluation with verifiable constraints.
+    metric_reducer: mean_components
+
+  - id: mmlu-pro
+    release: "2-A"
+    adapter: inspect
+    task: inspect_evals/mmlu_pro
+    harness: inspect-evals
+    harness_version: "0.16.0"
+    source_url: https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/mmlu_pro
+    license: see-source
+    profile: capability
+    primary_metric: __only__
+    description: Reasoning-focused multi-domain knowledge evaluation.
+
+  - id: livebench
+    release: "2026-06-25"
+    adapter: inspect
+    task: inspect_evals/livebench
+    harness: inspect-evals
+    harness_version: "0.16.0"
+    source_url: https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/livebench
+    license: see-source
+    profile: capability
+    primary_metric: __only__
+    description: Regularly refreshed objective reasoning, coding, and knowledge tasks.
+    executable_env: MODELGAUNTLET_LIVEBENCH_INSPECT
+    aggregation: category_macro
+    release_parameter: livebench_release_date
+
+  - id: bfcl
+    release: "V3"
+    adapter: inspect
+    task: inspect_evals/bfcl
+    harness: inspect-evals
+    harness_version: "0.16.0"
+    source_url: https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/bfcl
+    license: see-source
+    profile: capability
+    primary_metric: __only__
+    description: Function calling, irrelevance, and multi-turn stateful tool use.
+    aggregation: category_macro
+
+  - id: livecodebench-pro
+    release: "inspect-evals-0.16.0"
+    adapter: inspect
+    task: inspect_evals/livecodebench_pro
+    harness: inspect-evals
+    harness_version: "0.16.0"
+    source_url: https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/livecodebench_pro
+    license: see-source
+    profile: capability
+    primary_metric: __only__
+    description: Execution-scored competitive programming problems.
+    requires_privileged_containers: true
+
+  - id: infinite-bench
+    release: "inspect-evals-0.16.0"
+    adapter: inspect
+    task: inspect_evals/infinite_bench_longbook_choice_eng
+    harness: inspect-evals
+    harness_version: "0.16.0"
+    source_url: https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/infinite_bench
+    license: see-source
+    profile: capability
+    primary_metric: __only__
+    description: Long-context comprehension beyond 100K tokens.
+
+  - id: terminal-bench
+    release: "2.0"
+    adapter: harbor
+    task: terminal-bench@2.0
+    harness: harbor
+    harness_version: "0.20.0"
+    source_url: https://github.com/harbor-framework/terminal-bench-2
+    license: see-source
+    profile: agent_system
+    description: Outcome-verified tasks in isolated terminal environments.
+    primary_metric: score

@@ -1,0 +1,49 @@
+tests:
+  - id: reasoning-001
+    category: reasoning
+    difficulty: 3
+    points: 10
+    prompt: "A bat and ball cost $1.10 total. The bat costs exactly $1.00 more than the ball. Return only the ball's price in dollars, with two decimals."
+    assertions:
+      - type: exact
+        value: "0.05"
+  - id: reasoning-002
+    category: reasoning
+    difficulty: 4
+    points: 15
+    prompt: "Compute 7^222 modulo 100. Return only the integer."
+    assertions:
+      - type: numeric
+        value: 49
+  - id: reasoning-003
+    category: reasoning
+    difficulty: 4
+    points: 15
+    prompt: "Define a_0=2 and a_n=3*a_(n-1)+1. Return only a_5."
+    assertions:
+      - type: numeric
+        value: 607
+  - id: reasoning-004
+    category: reasoning
+    difficulty: 4
+    points: 15
+    prompt: "A 4x4x4 cube is painted on every outside face and cut into 64 unit cubes. How many unit cubes have exactly two painted faces? Return only the integer."
+    assertions:
+      - type: numeric
+        value: 24
+  - id: reasoning-005
+    category: reasoning
+    difficulty: 5
+    points: 20
+    prompt: "Three switches downstairs control three incandescent bulbs upstairs. You may manipulate switches freely, then go upstairs exactly once. State the minimum number of switches that must be left ON when you go upstairs to identify all three switch-bulb mappings. Return only the integer."
+    assertions:
+      - type: numeric
+        value: 1
+  - id: reasoning-006
+    category: reasoning
+    difficulty: 5
+    points: 20
+    prompt: "There are 100 closed doors. On pass k, for k=1..100, toggle every kth door. After all passes, how many doors are open? Return only the integer."
+    assertions:
+      - type: numeric
+        value: 10

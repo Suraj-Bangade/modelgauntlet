@@ -1,0 +1,43 @@
+name: objective
+version: "1"
+purpose: benchmark
+engine: benchmark
+comparison_mode: strict
+benchmarks:
+  - id: ifeval
+    adapter: inspect
+    release: "2-A"
+    preset: full
+  - id: mmlu-pro
+    adapter: inspect
+    release: "2-A"
+    preset: full
+  - id: livebench
+    adapter: inspect
+    release: "2026-06-25"
+    preset: full
+    parameters:
+      livebench_release_date: "2026-06-25"
+  - id: bfcl
+    adapter: inspect
+    release: "V3"
+    preset: full
+  - id: livecodebench-pro
+    adapter: inspect
+    release: "inspect-evals-0.16.0"
+    preset: full
+  - id: infinite-bench
+    adapter: inspect
+    release: "inspect-evals-0.16.0"
+    preset: full
+execution:
+  repetitions: 1
+  concurrency: 8
+  timeout_seconds: 14400
+  retries: 0
+score_weights:
+  quality: 100
+  reliability: 0
+  efficiency: 0
+  serving_performance: 0
+  agent_effectiveness: 0

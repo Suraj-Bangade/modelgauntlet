@@ -1,0 +1,23 @@
+name: agent-system
+version: "1"
+purpose: benchmark
+engine: benchmark
+comparison_mode: native
+benchmarks:
+  - id: terminal-bench
+    adapter: harbor
+    release: "2.0"
+    preset: full
+    parameters:
+      agent: terminus-2
+execution:
+  repetitions: 1
+  concurrency: 4
+  timeout_seconds: 14400
+  retries: 0
+score_weights:
+  quality: 0
+  reliability: 0
+  efficiency: 0
+  serving_performance: 0
+  agent_effectiveness: 100
