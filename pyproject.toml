@@ -2,13 +2,11 @@
 name = "modelgauntlet"
 version = "0.1.0a2"
 description = "Run every model through the same gauntlet"
-license = { file = "LICENSE" }
 readme = "README.md"
 requires-python = ">=3.11"
 keywords = ["llm", "benchmark", "evaluation", "inference", "agents"]
 classifiers = [
   "Development Status :: 3 - Alpha",
-  "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",

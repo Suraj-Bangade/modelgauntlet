@@ -7,9 +7,6 @@
 Reproducible evaluation for hosted, self-hosted, routed, and agentic models.
 
 [![CI](https://github.com/Suraj-Bangade/modelgauntlet/actions/workflows/ci.yaml/badge.svg)](https://github.com/Suraj-Bangade/modelgauntlet/actions/workflows/ci.yaml)
-[![PyPI](https://img.shields.io/pypi/v/modelgauntlet.svg)](https://pypi.org/project/modelgauntlet/)
-[![Python](https://img.shields.io/pypi/pyversions/modelgauntlet.svg)](https://pypi.org/project/modelgauntlet/)
-[![License](https://img.shields.io/github/license/Suraj-Bangade/modelgauntlet.svg)](LICENSE)
 
 [Install](#installation) · [Quick start](#quick-start) · [Scoring](#scoring-and-comparison) · [Agent skill](#agent-skill) · [Documentation](#documentation)
 
@@ -20,12 +17,6 @@ self-hosted, and routed language models through one reproducible workflow. It
 connects model providers to local diagnostics, maintained external evaluations,
 agent environments, and serving benchmarks, then writes normalized results and
 auditable reports.
-
-Install the latest release from [PyPI](https://pypi.org/project/modelgauntlet/):
-
-```bash
-pip install modelgauntlet
-```
 
 ## At a glance
 
@@ -88,7 +79,7 @@ or vendor the datasets and scorers maintained by upstream benchmark projects.
 - [Security](#security)
 - [Documentation](#documentation)
 - [Third-party notices](#third-party-notices)
-- [License](#license)
+- [Licensing](#licensing)
 
 ## Why ModelGauntlet
 
@@ -119,14 +110,8 @@ upstream-owned benchmark implementations.
 
 ## Installation
 
-ModelGauntlet requires Python 3.11 or newer. For normal use, install the
-published package:
-
-```bash
-pip install modelgauntlet
-```
-
-For checkout-based development, [uv](https://docs.astral.sh/uv/) is recommended:
+ModelGauntlet requires Python 3.11 or newer. For checkout-based development,
+[uv](https://docs.astral.sh/uv/) is recommended:
 
 ```bash
 uv sync
@@ -143,9 +128,9 @@ uv sync --extra litellm    # LiteLLM provider support
 uv sync --extra dev        # tests, coverage, and Ruff
 ```
 
-The pinned IFEval implementation has an upstream Git dependency that cannot be
-represented in PyPI package metadata. Install it separately only when the
-Inspect environment requires it:
+The pinned IFEval implementation has an upstream Git dependency that is not
+included in the core environment. Install it separately only when the Inspect
+environment requires it:
 
 ```bash
 uv pip install \
@@ -538,8 +523,10 @@ See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the projects,
 benchmarks, dependencies, and GPU tools ModelGauntlet integrates with or
 references, including attribution and redistribution boundaries.
 
-## License
+## Licensing
 
-ModelGauntlet is released under the [MIT License](LICENSE). See
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream benchmark,
-dependency, engine, and GPU-tool attribution and redistribution boundaries.
+The repository currently has no project-wide open-source license. Do not assume
+that the source is available for reuse or redistribution without obtaining
+permission. Upstream benchmarks, dependencies, engines, and GPU tools retain
+their own licenses and terms; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

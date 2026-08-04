@@ -1,9 +1,8 @@
 # Third-party notices
 
-ModelGauntlet is released under the [MIT License](LICENSE). This document
-records the third-party projects that ModelGauntlet integrates with, invokes,
-or references. It is an attribution and distribution guide; it does not
-replace the license files shipped by those projects.
+This document records the third-party projects that ModelGauntlet integrates
+with, invokes, or references. It is an attribution and distribution guide; it
+does not replace the license files shipped by those projects.
 
 ModelGauntlet does not vendor the upstream benchmark datasets, scorers,
 harnesses, model weights, or proprietary GPU tooling listed below. Users
@@ -13,12 +12,12 @@ complying with their applicable licenses and terms.
 ## ModelGauntlet-owned assets
 
 The local diagnostic benchmark packs under `benchmarks/prompts/` are original
-ModelGauntlet content and are released under MIT. Their metadata is recorded in
+ModelGauntlet content. Their metadata is recorded in
 [benchmarks/LICENSES.yaml](benchmarks/LICENSES.yaml).
 
 The ModelGauntlet source code, examples, schemas, suite definitions, and
-documentation in this repository are covered by the repository
-[MIT License](LICENSE), except where a file or notice states otherwise.
+documentation do not currently have a project-wide license. Do not assume that
+they may be reused or redistributed without permission.
 
 ## Runtime dependencies
 
