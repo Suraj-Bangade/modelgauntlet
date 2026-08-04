@@ -8,6 +8,12 @@ connects model providers to local diagnostics, maintained external evaluations,
 agent environments, and serving benchmarks, then writes normalized results and
 auditable reports.
 
+Install the latest release from [PyPI](https://pypi.org/project/modelgauntlet/):
+
+```bash
+pip install modelgauntlet
+```
+
 It is designed for apples-to-apples comparison without pretending that every
 benchmark measures the same thing:
 
@@ -69,11 +75,16 @@ upstream-owned benchmark implementations.
 
 ## Installation
 
-ModelGauntlet requires Python 3.11 or newer. [uv](https://docs.astral.sh/uv/)
-is recommended:
+ModelGauntlet requires Python 3.11 or newer. For normal use, install the
+published package:
 
 ```bash
-# from a ModelGauntlet checkout
+pip install modelgauntlet
+```
+
+For checkout-based development, [uv](https://docs.astral.sh/uv/) is recommended:
+
+```bash
 uv sync
 ```
 
@@ -221,6 +232,31 @@ source, and license pointer. Validate suites before running them:
 uv run modelgauntlet suites validate objective-smoke
 uv run modelgauntlet suites validate objective
 ```
+
+### Recommended evaluation workflow
+
+Do not run the largest possible catalog for every model change. Use staged
+evaluation:
+
+1. **Smoke**: run a small local suite to verify connectivity, configuration,
+   grading, and basic regressions.
+2. **Targeted**: select a small external subset while developing. Use the
+   benchmark that matches the capability you are changing—for example, BFCL
+   for tool use, IFEval for instruction following, or InfiniteBench for
+   long-context behavior.
+3. **Release evaluation**: run the broader external catalog when you need a
+   durable model comparison or release report. These runs can be slow and
+   expensive, especially long-context and agent/container benchmarks.
+4. **Serving evaluation**: run `serving` separately when measuring throughput,
+   latency, or GPU utilization. Do not mix serving load with capability claims.
+
+External selections support a configurable item limit for practical diagnostic
+runs. A limited run is useful for validation and iteration, but its scores have
+low statistical resolution and should not be presented as definitive model
+quality claims. Full suites are best reserved for scheduled evaluations,
+benchmark cards, or research comparisons. See
+[docs/benchmark-authoring.md](docs/benchmark-authoring.md) for selection and
+release-pinning guidance.
 
 ## Scoring and comparison
 
