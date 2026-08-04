@@ -37,6 +37,7 @@ or vendor the datasets and scorers maintained by upstream benchmark projects.
 - [Adding benchmarks](#adding-benchmarks)
 - [Development](#development)
 - [Security](#security)
+- [Third-party notices](#third-party-notices)
 - [License](#license)
 
 ## Why ModelGauntlet
@@ -441,6 +442,14 @@ request templates, benchmark prompts, or committed artifacts.
 Report vulnerabilities privately through the repository's security advisory
 feature. See [SECURITY.md](SECURITY.md).
 
+## Third-party notices
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the projects,
+benchmarks, dependencies, and GPU tools ModelGauntlet integrates with or
+references, including attribution and redistribution boundaries.
+
 ## License
 
-ModelGauntlet is released under the [MIT License](LICENSE).
+ModelGauntlet is released under the [MIT License](LICENSE). See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream benchmark,
+dependency, engine, and GPU-tool attribution and redistribution boundaries.
