@@ -1,6 +1,6 @@
 [project]
 name = "modelgauntlet"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Run every model through the same gauntlet"
 license = { file = "LICENSE" }
 readme = "README.md"

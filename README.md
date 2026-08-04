@@ -11,7 +11,7 @@ Reproducible evaluation for hosted, self-hosted, routed, and agentic models.
 [![Python](https://img.shields.io/pypi/pyversions/modelgauntlet.svg)](https://pypi.org/project/modelgauntlet/)
 [![License](https://img.shields.io/github/license/Suraj-Bangade/modelgauntlet.svg)](LICENSE)
 
-[Install](#installation) · [Quick start](#quick-start) · [Scoring](#scoring-and-comparison) · [Documentation](#documentation)
+[Install](#installation) · [Quick start](#quick-start) · [Scoring](#scoring-and-comparison) · [Agent skill](#agent-skill) · [Documentation](#documentation)
 
 </div>
 
@@ -370,11 +370,11 @@ agent harness and self-judge conflicts require explicit acknowledgement. See
 
 ## Agent skill
 
-[`SKILL.md`](SKILL.md) provides the workflow for an AI coding agent operating
-ModelGauntlet. It covers model validation, suite selection, preflight cost and
-runtime warnings, external benchmark safeguards, profile-specific analysis,
-historical comparisons, human-readable reports, and explicit `agent:self`
-judging.
+[`SKILL.md`](https://github.com/Suraj-Bangade/modelgauntlet/blob/main/SKILL.md)
+provides the workflow for an AI coding agent operating ModelGauntlet. It covers
+model validation, suite selection, preflight cost and runtime warnings,
+external benchmark safeguards, profile-specific analysis, historical
+comparisons, human-readable reports, and explicit `agent:self` judging.
 
 The skill includes representative evaluation prompts in
 [evals/evals.json](evals/evals.json) so its workflow can be checked against
@@ -473,7 +473,7 @@ executable as described in [suites/livebench.yaml](suites/livebench.yaml).
 | [Scoring](docs/scoring.md) | Scorecards, weights, confidence, and historical comparison |
 | [Benchmark authoring](docs/benchmark-authoring.md) | Local packs, external adapters, releases, and private evaluations |
 | [Judging policy](references/judging-policy.md) | Deterministic grading, LLM judges, and agent self-judging |
-| [Agent skill](SKILL.md) | Running ModelGauntlet through an AI coding agent |
+| [Agent skill](https://github.com/Suraj-Bangade/modelgauntlet/blob/main/SKILL.md) | Running ModelGauntlet through an AI coding agent |
 | [Sample results](examples/sample-results/) | Human-readable and machine-readable report examples |
 
 ## Private evaluations
