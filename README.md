@@ -2,140 +2,383 @@
 
 **Run every model through the same gauntlet.**
 
-ModelGauntlet is an open-source, protocol-oriented benchmark runner for
-commercial, self-hosted, and routed models. It keeps quality, reliability,
-efficiency, serving performance, and agent effectiveness as separate signals.
+ModelGauntlet is an open-source benchmark runner for comparing commercial,
+self-hosted, and routed language models through one reproducible workflow. It
+connects model providers to local diagnostics, maintained external evaluations,
+agent environments, and serving benchmarks, then writes normalized results and
+auditable reports.
+
+It is designed for apples-to-apples comparison without pretending that every
+benchmark measures the same thing:
+
+- **Capability** — reasoning, coding, instruction following, long context,
+  structured output, and tool use.
+- **Agent system** — an agent harness plus model, evaluated by outcome-verified
+  tasks.
+- **Deployment** — reliability, latency, throughput, and serving behavior.
+
+ModelGauntlet is an orchestration and comparison layer. It does not reimplement
+or vendor the datasets and scorers maintained by upstream benchmark projects.
+
+## Contents
+
+- [Why ModelGauntlet](#why-modelgauntlet)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [Model configuration](#model-configuration)
+- [Benchmark suites](#benchmark-suites)
+- [Scoring and comparison](#scoring-and-comparison)
+- [Judging](#judging)
+- [Outputs](#outputs)
+- [Optional integrations](#optional-integrations)
+- [Private evaluations](#private-evaluations)
+- [Adding benchmarks](#adding-benchmarks)
+- [Development](#development)
+- [Security](#security)
+- [License](#license)
+
+## Why ModelGauntlet
+
+Many evaluation tools focus on one model API, one benchmark family, or one
+metric. ModelGauntlet provides a common run manifest and result schema across
+those boundaries:
+
+- Configure hosted APIs, OpenAI-compatible servers, Ollama, Open WebUI, or
+  custom HTTP endpoints as model records.
+- Run the same suite against one model, many models, or a historical collection
+  of runs.
+- Keep objective grading, model judging, agent verification, and serving
+  telemetry distinct.
+- Record benchmark releases, harness versions, parameters, prompt hashes,
+  deployment fingerprints, and runtime fingerprints.
+- Preserve raw artifacts alongside JSONL results and materialized Parquet and
+  DuckDB data.
+- Refuse or clearly label incomplete, incomparable, or environment-drifted
+  comparisons.
+
+The design follows practical conventions used by projects such as
+[Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai),
+[Inspect Evals](https://github.com/UKGovernmentBEIS/inspect_evals),
+[lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness),
+and [SWE-bench](https://github.com/SWE-bench/SWE-bench): a small core,
+optional backends, explicit task configuration, reproducible outputs, and
+upstream-owned benchmark implementations.
+
+## Installation
+
+ModelGauntlet requires Python 3.11 or newer. [uv](https://docs.astral.sh/uv/)
+is recommended:
+
+```bash
+# from a ModelGauntlet checkout
+uv sync
+```
+
+The base installation includes the core runner and provider adapters. Optional
+integrations are installed separately:
+
+```bash
+uv sync --extra inspect    # Inspect AI and Inspect Evals
+uv sync --extra harbor     # Harbor; Python 3.12+ and Docker required
+uv sync --extra guidellm   # serving/load benchmarks
+uv sync --extra litellm    # LiteLLM provider support
+uv sync --extra dev        # tests, coverage, and Ruff
+```
+
+After installation, both `modelgauntlet` and the shorter `mg` command are
+available.
 
 ## Quick start
 
+Create a local configuration from the example:
+
 ```bash
-uv sync
 cp configs/models.example.yaml configs/models.yaml
-uv run modelgauntlet models validate
-uv run modelgauntlet models probe
-uv run modelgauntlet run --models local-openai-compatible --suite core
-uv run modelgauntlet report <run-id>
 ```
 
-`mg` is a short alias for `modelgauntlet`.
-
-`core`, `comprehensive`, and `stress` are explicitly diagnostic regression
-suites. They are useful for endpoint checks, but their scores are not published
-as broad model-quality claims.
-
-Research suites use maintained upstream harnesses without copying their datasets
-or implementations into this repository:
+Set the required environment variables, then validate and probe the models:
 
 ```bash
-uv sync --extra inspect
-uv run modelgauntlet run --models candidate --suite objective-smoke
-uv run modelgauntlet run --models candidate --suite objective --allow-privileged
+export OPENAI_API_KEY=...
+export OPENAI_MODEL=...
+
+uv run modelgauntlet models validate
+uv run modelgauntlet models probe
+```
+
+Run the diagnostic suite:
+
+```bash
+uv run modelgauntlet run \
+  --models local-openai-compatible \
+  --suite core
+```
+
+Generate reports using the returned run ID:
+
+```bash
+uv run modelgauntlet report <run-id> \
+  --formats html,markdown,json,csv
 uv run modelgauntlet analyze <run-id> --profile capability
 ```
 
-The objective catalog currently references IFEval, MMLU-Pro, LiveBench, BFCL,
-LiveCodeBench-Pro, and InfiniteBench through pinned Inspect Evals releases.
-`agent-system` invokes Terminal-Bench 2.0 through Harbor and its containerized
-verifiers. LiveCodeBench-Pro uses a privileged judge container, so full runs
-require explicit `--allow-privileged` consent after upstream code review.
+The `core`, `comprehensive`, and `stress` suites are diagnostic regression
+suites. They are useful for checking prompts, providers, retries, timeouts, and
+local behavior; they should not be presented as broad public model-quality
+claims.
 
-## Supported protocols
-
-`openai`, `anthropic`, `openai_compatible`, `ollama`, `openwebui`,
-`custom_http`, and optional `litellm` adapters are represented in the model
-configuration. Open WebUI and direct model endpoints should be configured as
-separate model IDs so proxy and routing overhead stays visible.
-
-API keys are referenced through environment variables only:
-
-```yaml
-api_key_env: OPENAI_API_KEY
-```
-
-Unknown telemetry is stored as `null`, never as zero. Raw responses are kept
-under `results/<run-id>/raw-artifacts/`; normalized records are JSONL and can
-also materialized automatically as Parquet and a queryable DuckDB database.
-
-## CLI
-
-```text
-modelgauntlet init
-modelgauntlet models list|validate|probe
-modelgauntlet suites list|validate
-modelgauntlet run --models a,b --suite core
-modelgauntlet run --models local-a,local-b --suite stress --dcgm
-modelgauntlet run --models candidate --suite objective-smoke [--allow-partial]
-modelgauntlet resume <run-id> --suite core
-modelgauntlet rerun <run-id> --suite core --failed-only
-modelgauntlet rerun <external-run-id> --all
-modelgauntlet judge <run-id> --judge local-judge
-modelgauntlet judge <run-id> --judge agent:self
-modelgauntlet judge-import <run-id> --responses judgments.jsonl --harness cursor
-modelgauntlet compare <run-a> <run-b>
-modelgauntlet analyze <run-id> --profile capability
-modelgauntlet report <run-id> --formats html,markdown,json,csv
-modelgauntlet doctor
-```
-
-Each report separates capability, agent-system, and deployment scorecards.
-Missing profiles are `null`; ModelGauntlet withholds the combined headline when
-coverage is incomplete. Comparisons are rejected when benchmark releases,
-harness versions, prompt/parameter fingerprints, strict/native modes, or point
-budgets differ. See
-[docs/scoring.md](docs/scoring.md).
-
-External harness runs are immutable audit units: they cannot resume in place,
-and `rerun --all` creates a new run. Partial runs return a nonzero exit status
-unless `--allow-partial` is explicit; their scorecards remain non-publishable.
-
-Independent single-model runs retain absolute quality and reliability scores.
-`compare` combines compatible historical records and recalculates peer-relative
-efficiency and serving scores. Runtime fingerprints prevent accidental
-performance comparisons across changed client environments; use
-`--allow-environment-drift` to compare quality while suppressing serving scores.
-
-The current Cursor, Codex, or Claude Code harness may judge explicitly through
-`agent:self`. ModelGauntlet exports blinded tasks and imports schema-validated
-judgments with self-reported harness metadata. This mode is never automatic.
-
-## Optional engines
-
-Promptfoo, Inspect AI, Harbor, GuideLLM, and NVIDIA DCGM are integration boundaries,
-not hard dependencies. `modelgauntlet doctor` detects installed executables;
-the core runner remains usable without external services.
+For maintained objective benchmarks:
 
 ```bash
 uv sync --extra inspect
-uv sync --extra harbor  # Python 3.12+ and Docker required
-uv sync --extra guidellm
-uv sync --extra litellm
+uv run modelgauntlet run \
+  --models candidate \
+  --suite objective-smoke
 ```
 
-Generated model code is never executed by the diagnostic core runner.
-Execution-scored coding uses Inspect sandboxes; outcome-verified terminal agents
-use Harbor containers. The run stores item-level normalized records and upstream
-artifact paths.
+Use `objective` for the full configured objective catalog. Full external runs
+can be expensive and may require additional upstream dependencies or explicit
+privileged-container consent.
 
-Private rotating evaluations are loaded from external catalog files through
-`MODELGAUNTLET_PRIVATE_CATALOGS`. Private task content is never packaged;
-catalogs can pseudonymize item IDs, and reports emit a metadata-only benchmark
-card.
+## Model configuration
 
-LiveBench intentionally has dependencies that conflict with the shared Inspect
-environment. Install the pinned Inspect Evals `packages/livebench` environment
-as documented upstream and set `MODELGAUNTLET_LIVEBENCH_INSPECT` to its
-`bin/inspect` executable. ModelGauntlet verifies the pinned `inspect-evals`
-version inside that environment before running it.
+Models are declared in YAML. API credentials are referenced by environment
+variable name and should never be written directly into configuration:
+
+```yaml
+models:
+  - id: local-vllm
+    protocol: openai_compatible
+    base_url: http://localhost:8000/v1
+    model: served-model
+    capabilities:
+      chat: true
+      tools: true
+      streaming: true
+      usage: true
+    deployment:
+      engine: vllm
+      hardware: unknown
+
+  - id: hosted-model
+    protocol: openai
+    model: ${OPENAI_MODEL}
+    api_key_env: OPENAI_API_KEY
+```
+
+Supported protocols include:
+
+| Protocol | Typical use |
+| --- | --- |
+| `openai` | OpenAI hosted API |
+| `anthropic` | Anthropic Messages API |
+| `openai_compatible` | vLLM, SGLang, TGI, local gateways, and proxies |
+| `ollama` | Ollama server |
+| `openwebui` | Open WebUI gateway |
+| `custom_http` | Templated HTTP request/response mapping |
+| `litellm` | Optional LiteLLM routing |
+
+Give separately routed endpoints separate model IDs. This keeps proxy and
+deployment behavior visible in reports instead of hiding it behind one name.
+See [configs/models.example.yaml](configs/models.example.yaml) and
+[gauntlet.yaml](gauntlet.yaml).
+
+## Benchmark suites
+
+Suites live in [suites/](suites/) and specify the engine, benchmark releases,
+comparison mode, repetitions, concurrency, retries, timeouts, and score
+weights.
+
+| Suite | Purpose | Engine |
+| --- | --- | --- |
+| `smoke` | Small local diagnostic run | `core` |
+| `core` | Local diagnostic regression suite | `core` |
+| `comprehensive` | Larger local diagnostic coverage | `core` |
+| `stress` | Local concurrency and timeout testing | `core` |
+| `objective-smoke` | Small external capability run | Inspect |
+| `objective` | Full configured capability catalog | Inspect |
+| `livebench` | Pinned LiveBench environment | Inspect |
+| `agent-system` | Outcome-verified terminal agents | Harbor |
+| `serving` | Load and serving behavior | GuideLLM |
+
+The external catalog in [benchmarks/catalog.yaml](benchmarks/catalog.yaml)
+records the upstream task, release, harness version, profile, metric contract,
+source, and license pointer. Validate suites before running them:
+
+```bash
+uv run modelgauntlet suites validate objective-smoke
+uv run modelgauntlet suites validate objective
+```
+
+## Scoring and comparison
+
+Every run produces a normalized item-level record. Reports expose three
+scorecards rather than one opaque leaderboard score:
+
+- **Capability** uses graded benchmark items and objective or subjective
+  quality.
+- **Agent-system** uses stable agent-plus-model subjects and verifier rewards.
+- **Deployment** uses deployment records for serving reliability, latency, and
+  throughput.
+
+Legacy dimensions such as quality, reliability, efficiency, serving performance,
+and agent effectiveness remain available for compatibility. Missing telemetry is
+`null`, not zero. Missing weighted dimensions do not silently improve a
+headline score.
+
+Run comparisons require compatible benchmark releases, harness versions,
+parameters, prompt hashes, score weights, and strict/native modes. Historical
+comparisons recompute peer-relative efficiency and serving scores across the
+selected runs:
+
+```bash
+uv run modelgauntlet compare <older-run-id> <newer-run-id>
+```
+
+Runtime and deployment fingerprints prevent latency comparisons across changed
+client or serving environments. To compare quality while suppressing serving
+scores:
+
+```bash
+uv run modelgauntlet compare <run-a> <run-b> \
+  --allow-environment-drift
+```
+
+See [docs/scoring.md](docs/scoring.md) for the scoring model and
+[references/report-interpretation.md](references/report-interpretation.md) for
+how to read reports.
+
+## Judging
+
+Prefer deterministic assertions whenever possible. Local packs support exact,
+containment, regex, numeric, JSON, and tool-call assertions. Rubrics and
+pairwise judgments are available for work that cannot be graded reliably by
+deterministic checks.
+
+Use a configured model as an LLM judge:
+
+```bash
+uv run modelgauntlet judge <run-id> --judge local-judge
+```
+
+The active Cursor, Codex, or Claude Code harness can explicitly judge blinded
+tasks:
+
+```bash
+uv run modelgauntlet judge <run-id> --judge agent:self
+# inspect only agent-judge-tasks.jsonl, then write one JSONL answer per task
+uv run modelgauntlet judge-import <run-id> \
+  --responses judgments.jsonl \
+  --harness cursor
+```
+
+`agent:self` is never selected automatically. Its identity is recorded as an
+agent harness and self-judge conflicts require explicit acknowledgement. See
+[references/judging-policy.md](references/judging-policy.md).
+
+## Outputs
+
+Each run is stored under `results/<run-id>/`:
+
+```text
+run.json              # manifest, fingerprints, configuration, and status
+results.jsonl         # canonical item-level result records
+results.parquet       # columnar materialization
+run.duckdb             # queryable result and manifest metadata
+raw-artifacts/        # provider responses and upstream artifacts
+reports/              # generated HTML, Markdown, JSON, and CSV reports
+```
+
+External harness runs are immutable audit units. They cannot resume in place;
+`rerun --all` creates a new run. Partial external runs return a nonzero exit
+status unless `--allow-partial` is explicit, and remain non-publishable:
+
+```bash
+uv run modelgauntlet rerun <external-run-id> --all
+uv run modelgauntlet run --models candidate --suite objective-smoke \
+  --allow-partial
+```
+
+## Optional integrations
+
+The integrations are boundaries around upstream tools, not core dependencies:
+
+- [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai) and
+  [Inspect Evals](https://github.com/UKGovernmentBEIS/inspect_evals) provide
+  maintained capability benchmarks.
+- [Harbor](https://github.com/laude-institute/harbor) provides containerized,
+  outcome-verified agent tasks.
+- [GuideLLM](https://github.com/vllm-project/guidellm) provides serving
+  profiles and load measurements.
+- NVIDIA DCGM provides optional GPU telemetry for local serving runs.
+
+`modelgauntlet doctor` reports which optional executables are installed:
+
+```bash
+uv run modelgauntlet doctor
+```
+
+LiveBench intentionally uses an isolated upstream environment because its
+dependencies can conflict with the shared Inspect installation. Set
+`MODELGAUNTLET_LIVEBENCH_INSPECT` to the pinned environment's `inspect`
+executable as described in [suites/livebench.yaml](suites/livebench.yaml).
+
+## Private evaluations
+
+Private rotating evaluations stay outside this repository. Point
+`MODELGAUNTLET_PRIVATE_CATALOGS` at one or more catalog YAML files:
+
+```bash
+export MODELGAUNTLET_PRIVATE_CATALOGS=/secure/path/private-catalog.yaml
+```
+
+Mark entries `visibility: private` and `public_item_ids: false`. ModelGauntlet
+hashes item identifiers, avoids packaging private task content, and emits
+metadata-only benchmark cards.
+
+## Adding benchmarks
+
+For local diagnostic packs, add a YAML file under
+[benchmarks/prompts/](benchmarks/prompts/) with:
+
+- stable test IDs;
+- category and difficulty;
+- explicit point values;
+- deterministic assertions or a rubric;
+- license metadata in [benchmarks/LICENSES.yaml](benchmarks/LICENSES.yaml).
+
+For an external evaluation, add a catalog entry with an exact release, adapter,
+upstream task, harness version, primary metric, declared range, source URL, and
+aggregation policy. ModelGauntlet uses a versioned adapter envelope containing
+the adapter identity, protocol version, expected item count, observed item
+count, artifacts, and normalized records.
+
+See [docs/benchmark-authoring.md](docs/benchmark-authoring.md).
 
 ## Development
 
 ```bash
 uv sync --extra dev
 uv run ruff check .
-uv run pytest --cov=modelgauntlet --cov-fail-under=80
+uv run pytest --cov=modelgauntlet --cov-report=term-missing \
+  --cov-fail-under=80
 uv build
 ```
 
+Contributions should preserve result-schema compatibility, include tests for
+new behavior, and never commit credentials, private prompts, model outputs, or
+generated result directories. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Security
+
+Model outputs and provider responses are untrusted. The core runner does not
+execute generated code. Use the isolated Inspect or Harbor environments for
+execution-scored coding and agent tasks. Never put credentials in model YAML,
+request templates, benchmark prompts, or committed artifacts.
+
+Report vulnerabilities privately through the repository's security advisory
+feature. See [SECURITY.md](SECURITY.md).
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+ModelGauntlet is released under the [MIT License](LICENSE).
