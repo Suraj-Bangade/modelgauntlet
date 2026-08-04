@@ -87,6 +87,15 @@ uv sync --extra litellm    # LiteLLM provider support
 uv sync --extra dev        # tests, coverage, and Ruff
 ```
 
+The pinned IFEval implementation has an upstream Git dependency that cannot be
+represented in PyPI package metadata. Install it separately only when the
+Inspect environment requires it:
+
+```bash
+uv pip install \
+  "instruction-following-eval @ git+https://github.com/josejg/instruction_following_eval@0c495b2"
+```
+
 After installation, both `modelgauntlet` and the shorter `mg` command are
 available.
 

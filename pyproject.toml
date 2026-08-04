@@ -1,6 +1,6 @@
 [project]
 name = "modelgauntlet"
-version = "0.1.0"
+version = "0.1.0a1"
 description = "Run every model through the same gauntlet"
 license = { file = "LICENSE" }
 readme = "README.md"
@@ -33,7 +33,6 @@ litellm = ["litellm"]
 inspect = [
   "inspect-ai",
   "inspect-evals==0.16.0",
-  "instruction-following-eval @ git+https://github.com/josejg/instruction_following_eval@0c495b2",
   "langdetect",
   "mpmath",
 ]
@@ -45,6 +44,11 @@ deepeval = ["deepeval"]
 [project.scripts]
 modelgauntlet = "modelgauntlet.cli.app:app"
 mg = "modelgauntlet.cli.app:app"
+
+[project.urls]
+Homepage = "https://github.com/Suraj-Bangade/modelgauntlet"
+Repository = "https://github.com/Suraj-Bangade/modelgauntlet"
+Issues = "https://github.com/Suraj-Bangade/modelgauntlet/issues"
 
 [build-system]
 requires = ["hatchling"]

@@ -1909,18 +1909,6 @@ wheels = [
 ]
 
 [[package]]
-name = "instruction-following-eval"
-version = "0.1.0"
-source = { git = "https://github.com/josejg/instruction_following_eval?rev=0c495b2#0c495b2f95155e8b10acb919ae283bfb4d5be6e2" }
-dependencies = [
-    { name = "immutabledict" },
-    { name = "langdetect" },
-    { name = "nltk" },
-    { name = "pandas" },
-    { name = "typer" },
-]
-
-[[package]]
 name = "jieba"
 version = "0.42.1"
 source = { registry = "https://pypi.org/simple" }
@@ -2686,7 +2674,7 @@ wheels = [
 
 [[package]]
 name = "modelgauntlet"
-version = "0.1.0"
+version = "0.1.0a1"
 source = { editable = "." }
 dependencies = [
     { name = "duckdb" },
@@ -2717,7 +2705,6 @@ harbor = [
 inspect = [
     { name = "inspect-ai" },
     { name = "inspect-evals" },
-    { name = "instruction-following-eval" },
     { name = "langdetect" },
     { name = "mpmath" },
 ]
@@ -2735,7 +2722,6 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.27" },
     { name = "inspect-ai", marker = "extra == 'inspect'" },
     { name = "inspect-evals", marker = "extra == 'inspect'", specifier = "==0.16.0" },
-    { name = "instruction-following-eval", marker = "extra == 'inspect'", git = "https://github.com/josejg/instruction_following_eval?rev=0c495b2" },
     { name = "langdetect", marker = "extra == 'inspect'" },
     { name = "litellm", marker = "extra == 'litellm'" },
     { name = "mpmath", marker = "extra == 'inspect'" },
