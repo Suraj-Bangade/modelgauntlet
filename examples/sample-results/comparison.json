@@ -1,0 +1,59 @@
+[
+  {
+    "model_id": "local-vllm",
+    "subject_id": "local-vllm",
+    "comparability_key": "8c5d1a3f0e7b2c91",
+    "dimensions": {
+      "quality": 82.4,
+      "reliability": 98.7,
+      "efficiency": 74.1,
+      "serving_performance": 91.8,
+      "agent_effectiveness": null
+    },
+    "points": {
+      "quality": 45.32,
+      "reliability": 19.74,
+      "efficiency": 7.41,
+      "serving_performance": 9.18,
+      "agent_effectiveness": null
+    },
+    "points_earned": 81.65,
+    "points_available": 95,
+    "normalized_score": null,
+    "coverage": 0.987,
+    "scorecards": {
+      "capability": {
+        "score": 82.4,
+        "coverage": 1.0,
+        "publishable": true
+      },
+      "agent_system": {
+        "score": null,
+        "coverage": null,
+        "publishable": false
+      },
+      "deployment": {
+        "score": 88.6,
+        "dimensions": {
+          "reliability": 98.7,
+          "latency": 91.8,
+          "throughput": 75.3
+        },
+        "publishable": true
+      }
+    },
+    "raw_metrics": {
+      "quality_mean": 82.4,
+      "quality_ci95": [79.8, 84.6],
+      "tokens_per_earned_point": 142.7,
+      "latency_p50_ms": 420.0,
+      "latency_p95_ms": 680.0,
+      "output_tokens_per_second": 126.5,
+      "cost_usd": 3.42
+    },
+    "runtime_fingerprint": "4b7f2d10c9a1e834",
+    "deployment_fingerprint": "a9d4e2f1c7b83056",
+    "purpose": "benchmark",
+    "judges": []
+  }
+]

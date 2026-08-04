@@ -29,7 +29,9 @@ or vendor the datasets and scorers maintained by upstream benchmark projects.
 - [Benchmark suites](#benchmark-suites)
 - [Scoring and comparison](#scoring-and-comparison)
 - [Judging](#judging)
+- [Agent skill](#agent-skill)
 - [Outputs](#outputs)
+- [Sample result](#sample-result)
 - [Optional integrations](#optional-integrations)
 - [Private evaluations](#private-evaluations)
 - [Adding benchmarks](#adding-benchmarks)
@@ -276,6 +278,19 @@ uv run modelgauntlet judge-import <run-id> \
 agent harness and self-judge conflicts require explicit acknowledgement. See
 [references/judging-policy.md](references/judging-policy.md).
 
+## Agent skill
+
+[`SKILL.md`](SKILL.md) provides the workflow for an AI coding agent operating
+ModelGauntlet. It covers model validation, suite selection, preflight cost and
+runtime warnings, external benchmark safeguards, profile-specific analysis,
+historical comparisons, human-readable reports, and explicit `agent:self`
+judging.
+
+The skill includes representative evaluation prompts in
+[evals/evals.json](evals/evals.json) so its workflow can be checked against
+provider comparison, full capability evaluation, datacenter GPU serving, and
+self-judging requests.
+
 ## Outputs
 
 Each run is stored under `results/<run-id>/`:
@@ -298,6 +313,44 @@ uv run modelgauntlet rerun <external-run-id> --all
 uv run modelgauntlet run --models candidate --suite objective-smoke \
   --allow-partial
 ```
+
+## Sample result
+
+Results are designed to be readable by people first and queryable by tools
+second. The report starts with an executive summary, then separates capability,
+agent-system, and deployment scorecards. It also explains missing coverage,
+confidence intervals, cost, latency, and reproducibility fingerprints.
+
+Example human-readable report:
+
+```text
+# ModelGauntlet report: sample-run
+
+## Executive summary
+
+Capability quality: 82.4 / 100
+Capability coverage: 100.0%
+Reliability: 98.7%
+Median latency: 420 ms
+P95 latency: 680 ms
+Output throughput: 126.5 tokens/sec
+Estimated cost: $3.42
+Quality 95% CI: 79.8–84.6
+
+Capability: 82.4 (publishable)
+Agent system: n/a (not measured)
+Deployment: 88.6 (publishable)
+```
+
+The complete synthetic examples are in
+[examples/sample-results/](examples/sample-results/):
+
+- [`executive-summary.md`](examples/sample-results/executive-summary.md) is
+  the human-readable version.
+- [`comparison.json`](examples/sample-results/comparison.json) is the
+  machine-readable scorecard.
+
+These examples are illustrative and are not results from a real model.
 
 ## Optional integrations
 

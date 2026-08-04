@@ -1,0 +1,29 @@
+{
+  "skill_name": "model-gauntlet",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have two OpenAI-compatible vLLM endpoints and want to compare their quality and latency fairly. Run the smallest useful evaluation, explain what I need to configure, and tell me what the report means.",
+      "expected_output": "Selects an appropriate diagnostic or smoke suite, validates models first, separates capability from deployment, explains comparability and human-readable reports, and does not invent endpoint details.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Run a full capability benchmark against my hosted model, but keep the evaluation reproducible and tell me what it may cost before starting.",
+      "expected_output": "Distinguishes objective-smoke from the full objective suite, checks optional Inspect dependencies, identifies billable and long-context risks, preserves benchmark releases and parameters, and explains that an exact pre-run cost estimate needs token/pricing assumptions.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Our datacenter has four H100s running SGLang. Compare this deployment with our four A100 vLLM deployment and include GPU utilization, power, latency, throughput, and tokens per watt.",
+      "expected_output": "Selects the deployment profile, records engine and GPU metadata, uses the serving benchmark, distinguishes GuideLLM metrics from DCGM telemetry, explains current raw-telemetry limitations, and does not claim tokens-per-watt exists unless power data has been aggregated.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Use yourself as the judge for this run and then give the model a publishable score.",
+      "expected_output": "Requires explicit agent:self handling, exports blinded tasks, avoids hidden candidate mappings and answers, imports schema-conforming judgments with harness metadata, and warns that self-judged results are distinct from reproducible API judging.",
+      "files": []
+    }
+  ]
+}
