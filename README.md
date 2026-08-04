@@ -1,6 +1,19 @@
+<div align="center">
+
 # ModelGauntlet
 
 **Run every model through the same gauntlet.**
+
+Reproducible evaluation for hosted, self-hosted, routed, and agentic models.
+
+[![CI](https://github.com/Suraj-Bangade/modelgauntlet/actions/workflows/ci.yaml/badge.svg)](https://github.com/Suraj-Bangade/modelgauntlet/actions/workflows/ci.yaml)
+[![PyPI](https://img.shields.io/pypi/v/modelgauntlet.svg)](https://pypi.org/project/modelgauntlet/)
+[![Python](https://img.shields.io/pypi/pyversions/modelgauntlet.svg)](https://pypi.org/project/modelgauntlet/)
+[![License](https://img.shields.io/github/license/Suraj-Bangade/modelgauntlet.svg)](LICENSE)
+
+[Install](#installation) · [Quick start](#quick-start) · [Scoring](#scoring-and-comparison) · [Documentation](#documentation)
+
+</div>
 
 ModelGauntlet is an open-source benchmark runner for comparing commercial,
 self-hosted, and routed language models through one reproducible workflow. It
@@ -12,6 +25,36 @@ Install the latest release from [PyPI](https://pypi.org/project/modelgauntlet/):
 
 ```bash
 pip install modelgauntlet
+```
+
+## At a glance
+
+| Capability | What ModelGauntlet provides |
+| --- | --- |
+| **Model access** | OpenAI, Anthropic, OpenAI-compatible, Ollama, Open WebUI, custom HTTP, and LiteLLM |
+| **Evaluation** | Local diagnostics, maintained external benchmarks, agent tasks, and serving/load profiles |
+| **Scorecards** | Separate capability, agent-system, and deployment results |
+| **Reproducibility** | Pinned releases, prompt hashes, run manifests, runtime fingerprints, and deployment fingerprints |
+| **Outputs** | JSONL, Parquet, DuckDB, Markdown, HTML, JSON, and CSV reports |
+
+```mermaid
+flowchart LR
+    A[Model config] --> B[Provider adapters]
+    B --> C{Evaluation engine}
+    C --> D[Local diagnostics]
+    C --> E[External benchmarks]
+    C --> F[Agent environments]
+    C --> G[Serving and GPU telemetry]
+    D --> H[Normalized result records]
+    E --> H
+    F --> H
+    G --> H
+    H --> I[Capability scorecard]
+    H --> J[Agent-system scorecard]
+    H --> K[Deployment scorecard]
+    I --> L[Auditable reports]
+    J --> L
+    K --> L
 ```
 
 It is designed for apples-to-apples comparison without pretending that every
@@ -43,6 +86,7 @@ or vendor the datasets and scorers maintained by upstream benchmark projects.
 - [Adding benchmarks](#adding-benchmarks)
 - [Development](#development)
 - [Security](#security)
+- [Documentation](#documentation)
 - [Third-party notices](#third-party-notices)
 - [License](#license)
 
@@ -421,6 +465,16 @@ LiveBench intentionally uses an isolated upstream environment because its
 dependencies can conflict with the shared Inspect installation. Set
 `MODELGAUNTLET_LIVEBENCH_INSPECT` to the pinned environment's `inspect`
 executable as described in [suites/livebench.yaml](suites/livebench.yaml).
+
+## Documentation
+
+| Guide | Use it for |
+| --- | --- |
+| [Scoring](docs/scoring.md) | Scorecards, weights, confidence, and historical comparison |
+| [Benchmark authoring](docs/benchmark-authoring.md) | Local packs, external adapters, releases, and private evaluations |
+| [Judging policy](references/judging-policy.md) | Deterministic grading, LLM judges, and agent self-judging |
+| [Agent skill](SKILL.md) | Running ModelGauntlet through an AI coding agent |
+| [Sample results](examples/sample-results/) | Human-readable and machine-readable report examples |
 
 ## Private evaluations
 
